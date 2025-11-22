@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="css/all.min.css" />
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="bg-dark">
+    <div class="navside">
+      <div
+        class="offcanvas offcanvas-start bg-dark text-white w-25"
+        tabindex="999"
+        id="sideNav"
+        aria-labelledby="sideNavLabel"
+      >
+        <div class="offcanvas-header rounded-0">
+          <h5 class="offcanvas-title" id="sideNavLabel">Menu</h5>
+          <button
+            type="button"
+            class="btn-close btn-close-white h-100"
+            data-bs-dismiss="offcanvas"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="offcanvas-body ps-3">
+          <ul class="navbar-nav flex-column w-75">
+            <li class="nav-item">
+              <a class="nav-link text-white searchbtn" href="#">Search</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white categorybtn" href="#">Categories</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white areabtn" href="#">Area</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white ingredientbtn" href="#"
+                >Ingredients</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white contactbtn" href="#">Contact Us</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <button
+        class="btn btn-primary position-fixed top-0 start-0 h-100 rounded-0 fs-2"
+        type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#sideNav"
+      >
+        ☰
+      </button>
+    </div>
+
+    <main class="d-block">
+      <div class="container">
+        <div class="row g-4 mt-4" id="meal-cards">
+          <span class="loader m-auto mt-5"></span>
+        </div>
+      </div>
+    </main>
+
+    <!-- search section -->
+    <div class="search-section d-block">
+      <div class="container">
+        <div class="row g-2 mt-4" id="search-cards">
+          <div class="col-6 d-flex flex-row searchbar">
+            <input
+              class="form-control"
+              id="searchInput"
+              type="search"
+              placeholder="Search By Name..."
+            />
+            <button class="btn btn-primary" id="searchBtn" type="button">
+              Search
+            </button>
+          </div>
+          <div class="col-6 d-flex flex-row searchbar">
+            <input
+              class="form-control"
+              id="searchInputLetter"
+              type="search"
+              placeholder="Search By First Letter..."
+            />
+            <button class="btn btn-primary" id="searchBtnLetter" type="button">
+              Search
+            </button>
+          </div>
+        </div>
+        <div class="container">
+          <div class="rowsearch row g-3 mt-5"></div>
+        </div>
+        <div class="container">
+          <div class="rowsearchL row g-3 mt-5"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Area section -->
+    <div class="area-section d-block">
+      <div class="container">
+        <div class="row g-4 mt-4" id="area-cards"></div>
+      </div>
+    </div>
+
+    <!-- Category section -->
+    <div class="category-section d-block">
+      <div class="container">
+        <div class="row g-4 mt-4" id="category-cards"></div>
+      </div>
+    </div>
+
+    <!-- ingredient section -->
+    <div class="ingredient-section d-block">
+      <div class="container">
+        <div class="row g-4 mt-4" id="ingredient-cards"></div>
+      </div>
+    </div>
+
+    <!-- details section -->
+    <section class="details text-white d-none">
+      <div class="container my-5" id="detailPage"></div>
+    </section>
+
+    <!-- contact section -->
+    <div class="container contact-section d-none">
+      <h1 class="text-white text-center mt-5">Contact Us</h1>
+      <div class="row gx-2 mt-5">
+        <div class="my-2 col-6">
+          <input
+            type="text"
+            class="form-control border border-white"
+            id="inputName"
+            placeholder="Enter Your Name"
+            oninput="validName()"
+          />
+          <div class="d-none text-danger text-opacity-50 mt-1" id="alertName">
+            please enter a valid name (3-10 characters)
+          </div>
+        </div>
+        <div class="my-2 col-6">
+          <input
+            type="email"
+            class="form-control border border-dark"
+            id="inputEmail"
+            placeholder="Enter Your Email"
+            oninput="validEmail()"
+          />
+          <div class="d-none text-danger text-opacity-50 mt-1" id="alertEmail">
+            please enter a valid email (ends with @gmail/yahoo.com)
+          </div>
+        </div>
+        <div class="my-2 col-6">
+          <input
+            type="number"
+            class="form-control border border-dark"
+            id="inputPhone"
+            placeholder="Enter Your Phone"
+            oninput="validPhone()"
+          />
+          <div class="d-none text-danger text-opacity-50 mt-1" id="alertPhone">
+            please enter a valid Phone number (starts with 010/011/012/015)
+          </div>
+        </div>
+        <div class="my-2 col-6">
+          <input
+            type="number"
+            class="form-control border border-dark"
+            id="inputAge"
+            placeholder="Enter Your Age"
+            oninput="validAge()"
+          />
+          <div class="d-none text-danger text-opacity-50 mt-1" id="alertAge">
+            please enter a valid Age (18-99)
+          </div>
+        </div>
+        <div class="my-2 col-6">
+          <input
+            type="password"
+            class="form-control border border-dark"
+            id="inputPassword"
+            placeholder="Enter Your Password"
+            oninput="validPassword()"
+          />
+          <div
+            class="d-none text-danger text-opacity-50 mt-1"
+            id="alertPassword"
+          >
+            please enter a valid password (8 characters, includes numbers or
+            uppercase characters or lowercase characters or any special
+            character)
+          </div>
+        </div>
+        <div class="my-2 col-6">
+          <input
+            type="password"
+            class="form-control border border-dark"
+            id="inputRePassword"
+            placeholder="Re-enter Your Password"
+            oninput="validRePassword()"
+          />
+          <div
+            class="d-none text-danger text-opacity-50 mt-1"
+            id="alertRePassword"
+          >
+            please enter a matchig password
+          </div>
+        </div>
+        <button
+          type="submit"
+          class="btn btn-primary text-white fw-bolder w-25 m-auto my-2 Submitbtn"
+          onclick="addAccount()"
+        >
+          Submit
+        </button>
+      </div>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

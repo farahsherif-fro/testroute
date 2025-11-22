@@ -1,0 +1,41 @@
+.hover-body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.6);
+  transform: translateY(100%);
+  transition: transform 0.3s ease-in-out;
+  padding: 10px 10px;
+  text-align: center;
+}
+
+.inner:hover .hover-body {
+  transform: translateY(0);
+}
+
+.hover-body h5 {
+  margin: 0;
+  font-size: 1rem;
+  color: #000;
+}
+
+.loader {
+  width: 48px;
+  height: 48px;
+  border: 5px solid #fff;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  box-sizing: border-box;
+  animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
